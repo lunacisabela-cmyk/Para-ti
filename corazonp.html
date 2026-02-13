@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazón para Ti</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff2d55;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #setup {
+            border: 1px solid #222;
+            padding: 50px;
+            background: #050505;
+            box-shadow: 0 0 40px rgba(255, 45, 85, 0.15);
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ff2d55;
+            color: #fff;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #ff2d55;
+            color: #fff;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 1.2rem;
+            outline: none;
+            text-align: center;
+            margin-bottom: 30px;
+            width: 80%;
+        }
+
+        button {
+            background: #ff2d55;
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff;
+            color: #ff2d55;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        /* --- Animación de Latido --- */
+        @keyframes beat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        #heart-wrapper {
+            display: none;
+            animation: beat 0.8s infinite;
+            filter: drop-shadow(0 0 20px #ff2d55);
+        }
+
+        pre {
+            font-size: 7px;
+            line-height: 6px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        #love-msg {
+            display: none;
+            margin-top: 25px;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff2d55;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="setup">
+        <h1>CORAZÓN CON...</h1>
+        <input type="text" id="targetName" placeholder="Escribe el nombre" maxlength="12" spellcheck="false">
+        <br>
+        <button onclick="iniciar()">FORMAR CORAZÓN</button>
+    </div>
+
+    <div id="heart-wrapper">
+        <pre id="heart-ascii"></pre>
+    </div>
+    <div id="love-msg"></div>
+
+    <audio id="musica">
+        <source src="loveme.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function iniciar() {
+            const name = document.getElementById('targetName').value.trim().toUpperCase() || "AMOR";
+            const audio = document.getElementById('musica');
+            
+            // Inicia en el coro de JMSN - Love Me
+            audio.currentTime = 48; 
+            audio.play().catch(e => console.log("Audio esperando interacción"));
+
+            document.getElementById('setup').style.display = 'none';
+
+            let heartStr = "";
+            // Fórmula optimizada para un corazón bien definido
+            for (let y = 18; y > -18; y--) {
+                for (let x = -40; x < 40; x++) {
+                    let x_norm = x * 0.05;
+                    let y_norm = y * 0.1;
+                    let formula = Math.pow(x_norm*x_norm + y_norm*y_norm - 1, 3) - Math.pow(x_norm, 2) * Math.pow(y_norm, 3);
+                    
+                    if (formula <= 0) {
+                        let index = Math.abs(x + y) % name.length;
+                        heartStr += name[index];
+                    } else {
+                        heartStr += " ";
+                    }
+                }
+                heartStr += "\n";
+            }
+
+            document.getElementById('heart-ascii').innerText = heartStr;
+            document.getElementById('heart-wrapper').style.display = 'block';
+            
+            const msg = document.getElementById('love-msg');
+            msg.innerText = `TE AMO, ${name}`;
+            msg.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
